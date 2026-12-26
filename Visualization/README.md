@@ -1,8 +1,8 @@
 # Netflix Data Visualizations
 
-This folder contains visualizations generated using Python during Exploratory Data Analysis.
+This folder contains visualizations created using Python to understand Netflix content.
 
-# Visualizations Included
+## Visualizations
 
 1. Movies vs TV Shows Distribution
 2. Content Added by Year
@@ -11,12 +11,9 @@ This folder contains visualizations generated using Python during Exploratory Da
 5. Ratings Distribution
 6. Content Distribution by Release Year
 
-# Tools Used
-
+## Tools Used
+- Pandas
 - Matplotlib
 - Seaborn
-- Pandas
 
-# Purpose
-
-These visualizations help identify patterns and trends in Netflix movies and TV shows.
+These charts help identify content patterns and trends in the Netflix dataset.
