@@ -2,44 +2,53 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+from pathlib import Path
 
 # Load cleaned dataset
-df = pd.read_csv("netflix_cleaned.csv")
+project_folder = Path(__file__).resolve().parent.parent
+dataset_path = project_folder / "Dataset" / "netflix_cleaned.csv"
 
-# Split multiple countries
-countries = df["country"].dropna().str.split(", ").explode()
+df = pd.read_csv(dataset_path)
+
+# Handle missing countries
+df["country"] = df["country"].fillna("Unknown")
+
+# Split and expand countries
+countries = df["country"].str.split(",").explode().str.strip()
 
 # Remove Unknown values
 countries = countries[countries != "Unknown"]
 
-# Count content by country
+# Count countries
 country_counts = countries.value_counts()
 
-# Top 10 countries
-top_10_countries = country_counts.head(10)
+print("Top 10 Netflix Countries:")
+print(country_counts.head(10))
 
-# Display results
-print("Top 10 Countries by Netflix Content:")
-print(top_10_countries)
+# Calculate percentage of total titles
+country_percentage = (country_counts / len(df)) * 100
+
+print("\nTop 10 Country Percentages:")
+print(country_percentage.head(10).round(2))
 
 # Visualize top 10 countries
 plt.figure(figsize=(12, 6))
+
 sns.barplot(
-    x=top_10_countries.values,
-    y=top_10_countries.index
+    x=country_counts.head(10).values,
+    y=country_counts.head(10).index
 )
 
-plt.title("Top 10 Countries by Netflix Content")
+plt.title("Top 10 Countries Producing Netflix Content")
 plt.xlabel("Number of Titles")
-plt.ylabel("Country")
+plt.ylabel("Countries")
 plt.tight_layout()
+
+plt.savefig(
+    "top_10_countries.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
 plt.show()
-
-# Country percentage
-country_percentage = (
-    top_10_countries / len(df) * 100
-).round(2)
-
-print("\nCountry Percentages:")
-print(country_percentage)
 
