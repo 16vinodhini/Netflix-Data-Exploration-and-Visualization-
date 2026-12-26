@@ -1,26 +1,17 @@
-# AI-Assisted Analysis
+# AI-Assisted Netflix Data Analysis
 
-# Project Overview
+## Overview
+AI tools were used to support the analysis and interpretation of Netflix data.
 
-AI tools were used to support the Netflix data exploration and visualization process.
+## AI Applications
+- Assisted with understanding data-cleaning steps.
+- Supported exploratory data analysis.
+- Helped interpret genre and country trends.
+- Assisted in summarizing ratings and release-year patterns.
+- Helped organize business insights and recommendations.
 
-# How AI Was Used
+## Human Validation
+All findings were checked against the actual Python outputs to ensure accuracy.
 
-- Understand Python data analysis concepts.
-- Support data cleaning and preprocessing.
-- Interpret exploratory data analysis results.
-- Understand genre, country and ratings patterns.
-- Improve business insights and recommendations.
-- Review Python code and visualization approaches.
-
-# Human Validation
-
-AI-generated suggestions were reviewed against actual Python outputs and dataset results.
-
-# Limitations
-
-AI-generated suggestions may require correction. Final findings should be based on actual data analysis rather than assumptions.
-
-# Conclusion
-
-AI supported the analytical process, while Python and Pandas were used to perform the actual data analysis.
+## Conclusion
+AI supported the analytical process, while Python was used to perform the data analysis and generate visualizations.
