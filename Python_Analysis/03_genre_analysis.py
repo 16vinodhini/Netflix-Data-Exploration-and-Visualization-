@@ -2,41 +2,49 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+from pathlib import Path
 
 # Load cleaned dataset
-df = pd.read_csv("netflix_cleaned.csv")
+project_folder = Path(__file__).resolve().parent.parent
+dataset_path = project_folder / "Dataset" / "netflix_cleaned.csv"
 
-# Split multiple genres
-genres = df["listed_in"].dropna().str.split(", ").explode()
+df = pd.read_csv(dataset_path)
 
-# Count genre occurrences
+# Split and expand genres
+df["listed_in"] = df["listed_in"].fillna("Unknown")
+
+genres = df["listed_in"].str.split(",").explode().str.strip()
+
+# Count genres
 genre_counts = genres.value_counts()
 
-# Top 10 genres
-top_10_genres = genre_counts.head(10)
-
-# Display results
 print("Top 10 Netflix Genres:")
-print(top_10_genres)
+print(genre_counts.head(10))
+
+# Calculate percentage of total titles
+genre_percentage = (genre_counts / len(df)) * 100
+
+print("\nTop 10 Genre Percentages:")
+print(genre_percentage.head(10).round(2))
 
 # Visualize top 10 genres
 plt.figure(figsize=(12, 6))
+
 sns.barplot(
-    x=top_10_genres.values,
-    y=top_10_genres.index
+    x=genre_counts.head(10).values,
+    y=genre_counts.head(10).index
 )
 
-plt.title("Top 10 Genres on Netflix")
+plt.title("Top 10 Netflix Genres")
 plt.xlabel("Number of Titles")
-plt.ylabel("Genre")
+plt.ylabel("Genres")
 plt.tight_layout()
+
+plt.savefig(
+    "top_10_genres.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
 plt.show()
-
-# Calculate genre percentage
-genre_percentage = (
-    top_10_genres / len(df) * 100
-).round(2)
-
-print("\nTop 10 Genre Percentages:")
-print(genre_percentage)
 
