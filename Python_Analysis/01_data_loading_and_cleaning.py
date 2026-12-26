@@ -46,3 +46,26 @@ df.to_csv("netflix_cleaned.csv", index=False)
 
 print("\nData cleaning completed successfully!")
 
+
+# Fix incorrect rating values stored as duration
+invalid_ratings = ["66 min", "74 min", "84 min"]
+
+mask = df["rating"].isin(invalid_ratings)
+
+# Move incorrect values into duration
+df.loc[mask, "duration"] = df.loc[mask, "rating"]
+
+# Set invalid ratings as missing
+df.loc[mask, "rating"] = pd.NA
+
+# Fill missing ratings
+df["rating"] = df["rating"].fillna("Not Rated")
+
+# Fill missing duration values
+df["duration"] = df["duration"].fillna("Unknown")
+
+# Verify
+print("Missing Ratings:", df["rating"].isnull().sum())
+print("Missing Durations:", df["duration"].isnull().sum())
+print("\nUpdated Rating Values:")
+print(df["rating"].value_counts())
