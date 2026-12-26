@@ -1,29 +1,19 @@
-# Netflix Data Exploration – Business Recommendations
+# Netflix Business Recommendations
 
-1. Content Strategy
+## 1. Content Strategy
+Continue analyzing viewer preferences to identify content opportunities.
 
-Analyze the balance between movies and TV shows to understand content distribution.
+## 2. Genre Strategy
+Explore popular genres such as International Movies, Dramas, and Comedies.
 
-2. Genre-Based Strategy
+## 3. Country Strategy
+Study successful content markets, especially the United States and India.
 
-Monitor popular genres to understand content preferences and opportunities for content diversification.
+## 4. Content Ratings
+Maintain a balanced content library across different audience ratings.
 
-3. Country-Based Strategy
+## 5. Release Trends
+Analyze release-year patterns to understand changes in content availability.
 
-Study country-wise content distribution to identify opportunities for broader content availability.
-
-4. Ratings Analysis
-
-Use rating trends to understand the maturity categories represented in the Netflix catalogue.
-
-5. Release Year Trends
-
-Monitor release-year patterns to understand changes in the content library.
-
-6. Data-Driven Decisions
-
-Use exploratory data analysis and visualizations to support informed content-planning decisions.
-
-# Conclusion
-
-These recommendations can help improve understanding of Netflix's content catalogue and support data-driven analysis.
+## Conclusion
+Netflix can use data-driven insights to improve content planning and maintain a balanced content library.
